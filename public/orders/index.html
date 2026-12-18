@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>My Orders — Ekception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/store/store.css" />
+</head>
+<body>
+
+<header class="s-nav">
+  <a href="/" class="s-nav-logo">Ekception</a>
+  <ul class="s-nav-links">
+    <li class="hide-sm"><a href="/#about">About</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/orders/" aria-current="page">My Orders</a></li>
+    <li><button class="cart-btn" data-open-cart aria-label="Open cart">Cart <span class="cart-count" data-empty="true">0</span></button></li>
+  </ul>
+</header>
+
+<main class="s-section">
+  <div class="narrow">
+
+    <!-- Shown after checkout or from an emailed link -->
+    <div id="downloads" hidden>
+      <p class="eyebrow" id="dl-eyebrow">Your downloads</p>
+      <h1 class="section-title" id="dl-title" style="margin-bottom:12px">Thank you.</h1>
+      <p class="status" id="dl-intro" style="margin:0 0 32px"></p>
+      <div id="orders"></div>
+      <p class="status" style="color:var(--text-muted);font-size:.84rem">
+        Download buttons on this page work for 24 hours. Need them later? Request a new link below, any time.
+        Not sure how to get the files onto your phone? See the <a href="/store/#faq" style="color:var(--gold-dk);text-decoration:underline">help section</a>.
+      </p>
+      <hr style="border:0;border-top:1px solid var(--border);margin:48px 0">
+    </div>
+
+    <!-- Email lookup -->
+    <div id="lookup-box">
+      <p class="eyebrow">My Orders</p>
+      <h2 class="section-title" style="margin-bottom:12px">Find your music</h2>
+      <p style="color:var(--text-muted)">Type the email you used at checkout and we'll email you a link to all your downloads.</p>
+      <form class="lookup" id="lookup">
+        <label class="sr-only" for="lookup-email">Email</label>
+        <input id="lookup-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn" type="submit">Send link</button>
+      </form>
+      <p class="status" id="lookup-status" role="status"></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="s-footer">
+  <span>© 2026 Ekception · Bangkok</span>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/store/">Store</a>
+    <a href="mailto:ekception@gmail.com">Help: ekception@gmail.com</a>
+  </nav>
+</footer>
+
+<script src="/store/cart.js"></script>
+<script>
+(async function () {
+  const { esc, cart } = window.EkStore;
+  window.EkStore.init();
+
+  // Keep the order reference for this tab only, so a page reload still works after we tidy the URL
+  const params = new URLSearchParams(location.search.length > 1 ? location.search : sessionStorage.getItem('ekc-order-query') || '');
+  const sessionId = params.get('session_id');
+  const token = params.get('token');
+  if (sessionId || token) sessionStorage.setItem('ekc-order-query', params.toString());
+
+  if (sessionId || token) {
+    const box = document.getElementById('downloads');
+    const intro = document.getElementById('dl-intro');
+    box.hidden = false;
+    intro.textContent = 'Loading your order…';
+    const query = sessionId ? `session_id=${encodeURIComponent(sessionId)}` : `token=${encodeURIComponent(token)}`;
+
+    // Strip the secret from the address bar so it isn't shared by accident
+    history.replaceState(null, '', location.pathname);
+
+    // PromptPay and other delayed payments can take a few seconds to confirm
+    let data, res;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      res = await fetch(`/api/order?${query}`);
+      data = await res.json().catch(() => ({}));
+      if (res.ok || !sessionId || res.status !== 404) break;
+      intro.textContent = 'Waiting for your payment to confirm…';
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+
+    if (!res.ok) {
+      document.getElementById('dl-title').textContent = res.status === 401 ? 'This link has expired.' : 'We couldn\'t find that order.';
+      intro.textContent = res.status === 401
+        ? 'No problem — enter your email below and we\'ll send a fresh link.'
+        : 'If you just paid, check your email for your download link, or enter your email below. Still stuck? Email ekception@gmail.com.';
+    } else {
+      if (sessionId) {
+        cart.clear();
+        document.getElementById('dl-title').textContent = 'Thank you for buying direct.';
+        intro.textContent = 'Your music is ready below, in MP3 and WAV. Download it now to keep it safe on your device.';
+      } else {
+        document.getElementById('dl-title').textContent = 'Your music';
+        intro.textContent = data.orders.length ? `${data.orders.length} order${data.orders.length > 1 ? 's' : ''}${data.email ? ` for ${data.email}` : ''}.` : 'No orders found for this email.';
+      }
+      if (data.email) document.getElementById('lookup-email').value = data.email;
+      document.getElementById('orders').innerHTML = data.orders.map(renderOrder).join('');
+    }
+  }
+
+  function dl(order, key, format) {
+    return `/api/download?t=${encodeURIComponent(order.downloadToken)}&item=${encodeURIComponent(key)}&format=${encodeURIComponent(format)}`;
+  }
+
+  function renderOrder(order) {
+    const date = new Date(order.created * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return `
+      <section class="order">
+        <div class="order-head"><span>Order · ${esc(date)}</span><span>${order.items.length} item${order.items.length > 1 ? 's' : ''}</span></div>
+        ${order.items.map((item) => `
+          <div class="dl-item">
+            <img src="${esc(item.cover)}" alt="">
+            <div>
+              <h3>${esc(item.title)}</h3>
+              <p class="dl-sub">${esc(item.subtitle)}</p>
+              <div class="dl-buttons">
+                ${item.formats.map((f) => `<a class="btn small" href="${dl(order, item.key, f)}">Download ${esc(f.toUpperCase())}${item.kind === 'release' ? ' (ZIP)' : ''}</a>`).join('')}
+              </div>
+              ${item.tracks && item.tracks.length > 1 ? `
+                <details style="margin-top:12px"><summary style="cursor:pointer;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dk)">Single tracks</summary>
+                  <ul class="dl-tracks">
+                    ${item.tracks.map((t) => `<li><span>${t.n}. ${esc(t.title)}</span><span class="links">${t.formats.map((f) => `<a href="${dl(order, t.key, f)}">${esc(f.toUpperCase())}</a>`).join('')}</span></li>`).join('')}
+                  </ul>
+                </details>` : ''}
+            </div>
+          </div>`).join('')}
+      </section>`;
+  }
+
+  document.getElementById('lookup').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('lookup-status');
+    const btn = e.target.querySelector('button');
+    btn.disabled = true; status.className = 'status'; status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/orders/send-link', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: document.getElementById('lookup-email').value }),
+      });
+      if (res.status === 501) throw new Error('Email lookup isn\'t switched on yet. Please email ekception@gmail.com and we\'ll send your files.');
+      if (!res.ok) throw new Error('Please check the email address and try again.');
+      status.textContent = 'Check your inbox. If that email has bought music here, a download link is on its way (it can take a minute — check spam too).';
+    } catch (err) {
+      status.className = 'status error'; status.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

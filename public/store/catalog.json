@@ -1,0 +1,79 @@
+{
+  "_readme": "Edit this file to change what's for sale. Prices are in satang (฿1 = 100), so 4900 = ฿49. 'files' and 'stream' are paths inside your private storage bucket — see STORE-SETUP.md. Only list music you own the rights to sell. The entries below are starting examples: replace the TODO track and check every title, price and file path.",
+  "currency": "thb",
+  "artist": "Ekception",
+  "releases": [
+    {
+      "id": "wildlife-ep",
+      "title": "Wildlife EP",
+      "type": "EP",
+      "year": 2020,
+      "cover": "https://i.scdn.co/image/ab67616d0000b27390556a9b649a8a8dac926adc",
+      "description": "Debut EP. Includes the Luk Thung-inspired single Herbal Riddim, featured on Mixmag Asia.",
+      "price": 19900,
+      "files": {
+        "mp3": "releases/wildlife-ep/Ekception - Wildlife EP (MP3).zip",
+        "wav": "releases/wildlife-ep/Ekception - Wildlife EP (WAV).zip"
+      },
+      "tracks": [
+        {
+          "id": "wildlife-ep-01",
+          "n": 1,
+          "title": "Herbal Riddim",
+          "price": 4900,
+          "stream": "releases/wildlife-ep/stream/01 Herbal Riddim.mp3",
+          "files": {
+            "mp3": "releases/wildlife-ep/mp3/01 Herbal Riddim.mp3",
+            "wav": "releases/wildlife-ep/wav/01 Herbal Riddim.wav"
+          }
+        },
+        {
+          "id": "wildlife-ep-02",
+          "n": 2,
+          "title": "TODO: track 2 title",
+          "price": 4900,
+          "stream": "releases/wildlife-ep/stream/02.mp3",
+          "files": {
+            "mp3": "releases/wildlife-ep/mp3/02.mp3",
+            "wav": "releases/wildlife-ep/wav/02.wav"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cheat-day",
+      "title": "Cheat Day",
+      "type": "Single",
+      "year": 2022,
+      "cover": "https://i.scdn.co/image/ab67616d0000b2735cb5f48a9b003b2dedf35217",
+      "description": "Single, 2022.",
+      "price": 4900,
+      "files": {
+        "mp3": "releases/cheat-day/Ekception - Cheat Day (MP3).zip",
+        "wav": "releases/cheat-day/Ekception - Cheat Day (WAV).zip"
+      },
+      "tracks": [
+        {
+          "id": "cheat-day-01",
+          "n": 1,
+          "title": "Cheat Day",
+          "price": 4900,
+          "stream": "releases/cheat-day/stream/01 Cheat Day.mp3",
+          "files": {
+            "mp3": "releases/cheat-day/mp3/01 Cheat Day.mp3",
+            "wav": "releases/cheat-day/wav/01 Cheat Day.wav"
+          }
+        }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "id": "complete-catalog",
+      "title": "Complete Catalog",
+      "description": "Every release in the store, in MP3 and WAV.",
+      "releases": "all",
+      "discount_percent": 25
+    }
+  ]
+}

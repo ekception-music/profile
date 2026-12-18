@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store — Buy Ekception music direct</title>
+  <meta name="description" content="Stream Ekception's music for free and buy MP3 and WAV downloads directly from the artist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/store/store.css" />
+</head>
+<body>
+
+<header class="s-nav">
+  <a href="/" class="s-nav-logo">Ekception</a>
+  <ul class="s-nav-links">
+    <li class="hide-sm"><a href="/#about">About</a></li>
+    <li class="hide-sm"><a href="/#live">Live</a></li>
+    <li><a href="/store/" aria-current="page">Store</a></li>
+    <li><a href="/orders/">My Orders</a></li>
+    <li><button class="cart-btn" data-open-cart aria-label="Open cart">Cart <span class="cart-count" data-empty="true">0</span></button></li>
+  </ul>
+</header>
+
+<section class="s-head">
+  <div class="s-head-inner">
+    <div>
+      <p class="eyebrow">Store</p>
+      <h1 class="s-title">Buy direct.<br><em>Straight from the artist.</em></h1>
+      <p class="s-lede">Listen to everything here for free. If a track makes it into your sets or your headphones, buy it here — no streaming platform or download store in between.</p>
+    </div>
+    <ul class="perks">
+      <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Full-quality WAV for DJs, plus MP3 for your phone</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Buy a whole release, or single tracks</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay by card or PromptPay · download again any time</li>
+    </ul>
+  </div>
+</section>
+
+<main>
+  <section class="s-section">
+    <p class="notice" id="notice" hidden></p>
+    <div class="container">
+      <div id="bundles" class="bundles" hidden></div>
+      <h2 class="section-title">Releases</h2>
+      <div id="releases" class="releases" aria-live="polite"><p>Loading music…</p></div>
+    </div>
+  </section>
+
+  <section class="s-section alt" id="faq">
+    <div class="container">
+      <p class="eyebrow">Help</p>
+      <h2 class="section-title">Getting your music</h2>
+      <div class="faq">
+        <details>
+          <summary>Where are my downloads?</summary>
+          <p>Right after you pay, you land on your downloads page. We also email you a link. Lost it? Go to <a href="/orders/">My Orders</a>, type the email you used at checkout, and we'll send a fresh link.</p>
+        </details>
+        <details>
+          <summary>MP3 or WAV — which should I pick?</summary>
+          <p>WAV is full, uncompressed quality — use it for DJing and anything played on a big system. MP3 is much smaller and sounds great on phones and headphones. You get both with every purchase.</p>
+        </details>
+        <details>
+          <summary>I got a ZIP file. What now?</summary>
+          <p>Whole releases come as one ZIP. On a computer, double-click it to unzip. On iPhone, open the Files app, tap the ZIP and it unzips next to it. On Android, open Files by Google, tap the ZIP and choose Extract.</p>
+        </details>
+        <details>
+          <summary>How do I get it into Apple Music or Spotify?</summary>
+          <ol>
+            <li><strong>Apple Music:</strong> on a Mac or PC, open Music (or iTunes) → File → Import, and pick the unzipped folder. Sync your iPhone to get it there too.</li>
+            <li><strong>Spotify:</strong> in the desktop app go to Settings → Local Files, switch it on and add the folder. The songs then show up on your phone, on the same Wi-Fi.</li>
+            <li><strong>rekordbox / Serato / Traktor:</strong> drag the WAV files into your collection.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Which payment methods do you take?</summary>
+          <p>Visa, Mastercard and other major cards, Apple Pay / Google Pay where available, and PromptPay. Payment is handled by Stripe — we never see your card details.</p>
+        </details>
+        <details>
+          <summary>Still stuck?</summary>
+          <p>Email <a href="mailto:ekception@gmail.com">ekception@gmail.com</a> with the email you bought with, and the device you're using.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="s-footer">
+  <span>© 2026 Ekception · Bangkok</span>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/orders/">My Orders</a>
+    <a href="#faq">Help</a>
+    <a href="https://soundcloud.com/ekception" target="_blank" rel="noopener">SoundCloud</a>
+    <a href="https://instagram.com/ekception" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</footer>
+
+<!-- Player bar -->
+<div class="player" id="player" aria-label="Music player">
+  <div class="player-now">
+    <img id="pl-cover" src="data:," alt="" />
+    <div style="min-width:0">
+      <div class="player-title" id="pl-title"></div>
+      <div class="player-sub" id="pl-sub"></div>
+    </div>
+  </div>
+  <div class="player-controls">
+    <button class="player-btn player-prev" id="pl-prev" aria-label="Previous track"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+    <button class="player-btn main" id="pl-toggle" aria-label="Play"><svg id="pl-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg></button>
+    <button class="player-btn player-next" id="pl-next" aria-label="Next track"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
+    <span class="player-time" id="pl-cur">0:00</span>
+    <input class="player-seek" id="pl-seek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+    <span class="player-time" id="pl-dur">0:00</span>
+    <button class="btn small player-buy" id="pl-buy">Buy track</button>
+  </div>
+  <audio id="pl-audio" preload="none"></audio>
+</div>
+
+<script src="/store/cart.js"></script>
+<script src="/store/store.js"></script>
+</body>
+</html>

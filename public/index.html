@@ -1015,6 +1015,43 @@
       .gallery-item:not(:nth-child(1)):not(:nth-child(5)) { min-height: 160px; }
     }
 
+    /* ─── STORE TEASER ───────────────────────────── */
+    .nav-links a.nav-store { color: var(--gold-lt); }
+    nav.scrolled .nav-links a.nav-store { color: var(--gold); }
+    #buy { background: var(--bg-dark); color: var(--white); }
+    .buy-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; }
+    #buy .section-title { color: var(--white); margin-bottom: 20px; }
+    #buy .section-title em { color: var(--gold-lt); }
+    .buy-copy p { color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 28px; max-width: 440px; }
+    .buy-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-gold {
+      display: inline-flex; align-items: center; padding: 14px 32px;
+      background: var(--gold); color: var(--white);
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; border-radius: 2px;
+      transition: background .25s;
+    }
+    .btn-gold:hover { background: #A97E45; }
+    .btn-line {
+      display: inline-flex; align-items: center; padding: 14px 24px;
+      border: 1px solid rgba(255,255,255,.3); color: rgba(255,255,255,.85);
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; border-radius: 2px;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-line:hover { border-color: var(--gold); color: var(--gold-lt); }
+    .buy-releases { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+    .buy-release img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+    .buy-release:hover img { transform: translateY(-4px); }
+    .buy-release-title { font-family: var(--serif); font-size: 1.15rem; margin-top: 12px; line-height: 1.2; }
+    .buy-release-price { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-lt); margin-top: 2px; }
+    .track-buy {
+      align-self: flex-start;
+      font-size: .64rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--white); background: var(--text);
+      padding: 5px 10px; border-radius: 2px; transition: background .2s;
+    }
+    .track-buy:hover { background: var(--gold); }
+    @media (max-width: 900px) { .buy-grid { grid-template-columns: 1fr; gap: 40px; } }
+
     /* ─── MOBILE MENU ─────────────────────────────── */
     .mobile-menu {
       display: none;
@@ -1055,6 +1092,7 @@
     <li><a href="#music">Music</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#live">Live</a></li>
+    <li><a href="/store/" class="nav-store">Store</a></li>
   </ul>
   <a href="#contact" class="nav-book">Book Now</a>
   <button class="nav-hamburger" id="menu-toggle" aria-label="Menu">
@@ -1069,6 +1107,8 @@
   <a href="#music" class="mm-link">Music</a>
   <a href="#gallery" class="mm-link">Gallery</a>
   <a href="#live" class="mm-link">Live</a>
+  <a href="/store/" class="mm-link">Store</a>
+  <a href="/orders/" class="mm-link">My Orders</a>
   <a href="#contact" class="mm-link">Contact</a>
 </div>
 
@@ -1127,6 +1167,24 @@
     <div class="music-panel" id="panel-spotify" hidden>
       <h3 class="music-panel-title">Spotify releases</h3>
       <div class="music-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BUY DIRECT ─────────────────────────────────── -->
+<section id="buy">
+  <div class="container">
+    <div class="buy-grid">
+      <div class="buy-copy">
+        <p class="section-eyebrow">Store</p>
+        <h2 class="section-title">Buy direct.<br><em>Straight from the artist.</em></h2>
+        <p>Stream every release for free on the store page. Buy it in full-quality WAV and MP3 — no platform in between, and your money goes straight to the artist.</p>
+        <div class="buy-cta">
+          <a class="btn-gold" href="/store/">Visit the store →</a>
+          <a class="btn-line" href="/orders/">My Orders</a>
+        </div>
+      </div>
+      <div class="buy-releases" id="buy-releases"></div>
     </div>
   </div>
 </section>
@@ -1353,6 +1411,8 @@
 <footer>
   <span class="footer-logo">Ekception</span>
   <div class="footer-links">
+    <a href="/store/">Store</a>
+    <a href="/orders/">My Orders</a>
     <a href="https://soundcloud.com/ekception" target="_blank">SoundCloud</a>
     <a href="https://instagram.com/ekception" target="_blank">Instagram</a>
     <a href="https://www.youtube.com/ekceptionradio" target="_blank">YouTube</a>
@@ -1403,9 +1463,9 @@
     { yt: 'wthO9GvCtTU', title: 'ผมไม่วุ่น', artist: 'The Impossibles', kind: 'Re-Edit', year: 2022, views: 698 },
   ];
   const SPOTIFY_RELEASES = [
-    { spotify: 'album/3LTdTwdveOR4GmGsBLidQW', title: 'Cheat Day', kind: 'Single', year: 2022 },
+    { spotify: 'album/3LTdTwdveOR4GmGsBLidQW', title: 'Cheat Day', kind: 'Single', year: 2022, store: 'cheat-day' },
     { spotify: 'track/4AGNfcIoqP0zTAvXGVGHGI', title: 'The Cage', kind: 'Remix', year: 2022 },
-    { spotify: 'album/47gKgP662CscLkVkiD5eEy', title: 'Wildlife EP', kind: 'EP', year: 2020 },
+    { spotify: 'album/47gKgP662CscLkVkiD5eEy', title: 'Wildlife EP', kind: 'EP', year: 2020, store: 'wildlife-ep' },
   ];
   const TOP_COUNT = 6; // YouTube tracks shown before the "more" cards
 
@@ -1423,7 +1483,7 @@
       attrs = `data-embed="https://open.spotify.com/embed/${t.spotify}" data-embed-type="spotify" data-spotify="https://open.spotify.com/${t.spotify}"`;
       art = `<img class="track-art" src="" alt="${t.title}" loading="lazy" data-spotify-art />`;
     }
-    return `<div class="track-card${t.isNew ? ' is-new' : ''}" ${attrs} data-title="${t.title}" data-meta="${meta}">
+    return `<div class="track-card${t.isNew ? ' is-new' : ''}" ${attrs} data-title="${t.title}" data-meta="${meta}"${t.store ? ` data-store-id="${t.store}"` : ''}>
       <div class="track-art-wrap">${art}${playIcon}</div>
       <span class="track-title" title="${t.title}">${t.title}</span>
       <span class="track-artist">${byline}</span>
@@ -1635,6 +1695,28 @@
         img.style.display = 'none';
       });
   });
+
+  // Store: releases teaser + "Buy" links on discography cards (prices come from the store catalog)
+  fetch('/store/catalog.json').then(r => r.json()).then(cat => {
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = v => new Intl.NumberFormat('th-TH', { style: 'currency', currency: (cat.currency || 'thb').toUpperCase(), minimumFractionDigits: v % 100 ? 2 : 0 }).format(v / 100);
+    document.getElementById('buy-releases').innerHTML = cat.releases.slice(0, 4).map(r => `
+      <a class="buy-release" href="/store/#${encodeURIComponent(r.id)}">
+        <img src="${esc(r.cover)}" alt="${esc(r.title)} cover" loading="lazy" />
+        <div class="buy-release-title">${esc(r.title)}</div>
+        <div class="buy-release-price">${esc(r.type)} · ${money(r.price)}</div>
+      </a>`).join('');
+    document.querySelectorAll('#music .track-card[data-store-id]').forEach(card => {
+      const r = cat.releases.find(x => x.id === card.dataset.storeId);
+      if (!r) return;
+      const a = document.createElement('a');
+      a.className = 'track-buy';
+      a.href = `/store/#${encodeURIComponent(r.id)}`;
+      a.textContent = `Buy · ${money(r.price)}`;
+      a.addEventListener('click', e => e.stopPropagation());
+      card.querySelector('.track-artist').after(a);
+    });
+  }).catch(() => { document.getElementById('buy-releases').remove(); });
 
   // Reveal on scroll
   const observer = new IntersectionObserver(entries => {
